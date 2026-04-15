@@ -1,10 +1,24 @@
-import React from 'react'
-import { useSelector } from 'react-redux';
+import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { removeUser } from '../utilis/userSlice';
+import { useNavigate } from 'react-router-dom';
 
 const NavBar = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
    
-  const user = useSelector((store) => store.user)
+  
+  const handleLogout = async () => {
+    try {
+       await axios.post('http://localhost:7000/logout',  {withCredentials: true})
+      dispatch(removeUser());
+      navigate('/login')
+    } catch (err) {
+      console.error(err);
+      
+    }
+  }
 
 
 
@@ -33,7 +47,7 @@ const NavBar = () => {
           </Link>
         </li>
         <li><Link to="/settings">Settings</Link></li>
-        <li><Link to="/login">Logout</Link></li>
+        <li><a href="/login" onClick={handleLogout}>Logout</a></li>
       </ul>
     </div>
   </div>
@@ -41,5 +55,7 @@ const NavBar = () => {
     
   )
 }
+
+
 
 export default NavBar;

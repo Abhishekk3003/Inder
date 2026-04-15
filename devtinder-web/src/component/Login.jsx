@@ -9,6 +9,7 @@ const Login = () => {
    
   const[email,setEmail] = useState("");
   const[password,setPassword] = useState("");
+  const [error,setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -24,6 +25,7 @@ const Login = () => {
     dispatch(addUser(res.data));
     navigate("/")
   } catch (err) {
+    setError(err.response.data.message);
     console.error(err);
   }
   }
@@ -55,7 +57,9 @@ const Login = () => {
         className="input input-bordered w-full max-w-xs" />
       </label>
     </div>
+    <p className='text-red-500'>{error} </p>
     <div className="card-actions justify-center">
+      
       <button className="btn btn-primary" onClick={handlelogin} >Login</button>
     </div>
   </div>
